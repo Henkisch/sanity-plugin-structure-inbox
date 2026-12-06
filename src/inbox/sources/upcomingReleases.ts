@@ -6,7 +6,7 @@ import {useClient} from 'sanity'
 // module-evaluation path `optionalHook` exists to protect against. It only
 // borrows `useActiveReleases`'s shape (`ReleasesState`) for the call sites
 // below — `sanity` does not export `ReleasesState` on its own.
-import type {useActiveReleases as UseActiveReleasesType} from 'sanity'
+import type {useActiveReleases as UseActiveReleasesType} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {API_VERSION} from '../../constants'
 import {type InboxItem, type InboxSource, type InboxSourceResult} from '../types'

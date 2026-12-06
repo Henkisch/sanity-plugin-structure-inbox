@@ -202,8 +202,8 @@ describe('countOverdue', () => {
   })
 })
 
-vi.mock('sanity', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('sanity')>()
+vi.mock('sanity/i18n', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('sanity/i18n')>()
   return {
     ...actual,
     useTranslation: () => ({

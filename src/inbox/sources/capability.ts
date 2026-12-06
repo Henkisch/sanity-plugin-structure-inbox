@@ -1,5 +1,9 @@
 // Deliberately a namespace import, not a named one. See `optionalHook` below.
 import * as sanity from 'sanity'
+// Studio v7 moved several of the internals reached below (`useActiveReleases`,
+// `getReleaseIdFromReleaseDocumentId`, `useRelativeTime`) off `sanity` and onto
+// this entry. Namespace-imported for the same reason as `sanity` itself.
+import * as sanityPrivate from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 // `sanity/_singletons` is where Sanity keeps every cross-cutting internal
 // React Context (`TasksNavigationContext` among them) — same reasoning as
 // the namespace import above, for `optionalContext` further down.
@@ -50,8 +54,16 @@ import {
  * hooks, instead of forcing every call site to branch on whether the lookup
  * succeeded before it can call anything.
  */
+/** `in` before reading, so a test's strict module mock is not tripped by a name it lacks. */
+function lookup(namespace: object, name: string): ReturnType<typeof Reflect.get> {
+  return name in namespace ? Reflect.get(namespace, name) : undefined
+}
+
 export function optionalHook<T>(name: string, fallback: T): T {
-  const value = Reflect.get(sanity, name)
+  // `sanity` first, then the private entry v7 moved internals to - without the
+  // second lookup every release-based source silently reports "unavailable"
+  // on v7, since the export is still there, just somewhere else.
+  const value = lookup(sanity, name) ?? lookup(sanityPrivate, name)
   return typeof value === 'function' ? value : fallback
 }
 

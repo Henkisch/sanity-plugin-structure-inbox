@@ -1,6 +1,6 @@
 import {Box, Button, Flex, TextInput} from '@sanity/ui'
 import {useCallback, useRef, useState} from 'react'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {describeRows, selectionFromResponse} from '../ai/askInbox'
 import {promptJson} from '../ai/promptJson'

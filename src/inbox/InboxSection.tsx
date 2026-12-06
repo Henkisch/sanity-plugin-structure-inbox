@@ -1,6 +1,6 @@
 import {Box, Button, Stack, Text} from '@sanity/ui'
 import {useCallback, useEffect, useMemo, useState} from 'react'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {STRUCTURE_INBOX_NAMESPACE} from '../constants'
 import {isDismissed} from '../store/dismissals'

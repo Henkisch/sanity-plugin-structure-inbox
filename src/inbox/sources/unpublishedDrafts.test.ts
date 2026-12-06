@@ -114,9 +114,13 @@ vi.mock('sanity', async (importOriginal) => {
     useClient: useClientMock,
     useSchema: () => stableSchema,
     useCurrentUser: vi.fn(() => ({id: 'user-1'})),
-    useCurrentLocale: vi.fn(() => ({id: 'en-US'})),
   }
 })
+
+vi.mock('sanity/i18n', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('sanity/i18n')>()),
+  useCurrentLocale: vi.fn(() => ({id: 'en-US'})),
+}))
 
 // Same reasoning as `assetIssues.proposeFix.test.tsx`'s own mock: assignment
 // reaches Sanity's own `useUserListWithPermissions`, which needs a real

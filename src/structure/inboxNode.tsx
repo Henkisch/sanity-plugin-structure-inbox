@@ -1,10 +1,23 @@
 import {InboxIcon} from '@sanity/icons/Inbox'
+import {type ComponentProps, lazy, Suspense} from 'react'
 import {type ComponentBuilder, type ListItemBuilder, type StructureBuilder} from 'sanity/structure'
 
 import {INBOX_PANE_ID, STRUCTURE_INBOX_NAMESPACE} from '../constants'
 import {type ResolvedStructureInboxConfig, type StructureInboxConfig} from '../types'
-import {InboxPane} from './InboxPane'
 import {resolveConfig} from './resolveConfig'
+
+// Loaded lazily: the pane uses `useStructureTool`, which v7 moved to Sanity's
+// private `/structure` entry and allows only in code kept out of the studio's
+// initial bundle.
+const LazyInboxPane = lazy(() => import('./InboxPane').then((m) => ({default: m.InboxPane})))
+
+function InboxPane(props: ComponentProps<typeof LazyInboxPane>) {
+  return (
+    <Suspense fallback={null}>
+      <LazyInboxPane {...props} />
+    </Suspense>
+  )
+}
 
 /** Applies the title the same way to the pane's own list item. */
 function withTitle<

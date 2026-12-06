@@ -1,6 +1,6 @@
 import {Box, Button, Card, Flex, Stack, Text} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {STRUCTURE_INBOX_NAMESPACE} from '../constants'
 

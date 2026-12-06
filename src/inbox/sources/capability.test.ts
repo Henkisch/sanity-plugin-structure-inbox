@@ -26,9 +26,6 @@ import {describe, expect, it, vi} from 'vitest'
  */
 vi.mock('sanity', () => ({
   definePlugin: (factory: unknown) => factory,
-  defineLocaleResourceBundle: (bundle: unknown) => bundle,
-  useTranslation: () => ({t: (key: string) => key}),
-  useRelativeTime: () => '',
   useClient: () => ({}),
   useCurrentUser: () => null,
   useSchema: () => ({}),
@@ -44,6 +41,19 @@ vi.mock('sanity', () => ({
   useUserListWithPermissions: undefined,
   // `@hidden`/`@beta`, reached by `assetIssues` for its media-tool fallback.
   useTools: undefined,
+  getReleaseIdFromReleaseDocumentId: undefined,
+}))
+
+vi.mock('sanity/i18n', () => ({
+  defineLocaleResourceBundle: (bundle: unknown) => bundle,
+  useTranslation: () => ({t: (key: string) => key}),
+}))
+
+// v7's home for the internals above - absent here too, so `optionalHook`'s
+// second lookup degrades the same way the first does.
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', () => ({
+  useRelativeTime: () => '',
+  useActiveReleases: undefined,
   getReleaseIdFromReleaseDocumentId: undefined,
 }))
 

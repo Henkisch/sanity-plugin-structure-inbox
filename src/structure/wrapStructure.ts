@@ -1,6 +1,4 @@
 import {
-  type PaneNode,
-  type RouterPaneSiblingContext,
   type SerializeOptions,
   type StructureBuilder,
   type StructureResolver,
@@ -11,6 +9,24 @@ import {type ResolvedStructureInboxConfig} from '../types'
 import {warnOnce} from '../warnOnce'
 import {setInboxAvailable} from './inboxAvailability'
 import {inboxComponent, inboxListItem} from './inboxNode'
+
+/**
+ * The context a pane's child resolver is called with. Only passed through,
+ * never read, so `parent` is all a caller (the tests) needs to name.
+ *
+ * Declared here rather than imported: `sanity/structure`'s own `PaneNode` and
+ * `RouterPaneSiblingContext` are deprecated in 6.27 with "Studio v7 removes
+ * this", and this plugin supports both majors from one build.
+ */
+export interface PaneSiblingContext {
+  parent?: unknown
+}
+
+/** A serialized pane node, as far as this plugin reads one: its type and its child. */
+export interface PaneNode {
+  type: string
+  child?: ((itemId: string, context: PaneSiblingContext) => unknown) | object
+}
 
 /** Anything with a `serialize()` — every structure builder, and nothing else. */
 interface SerializableNode {
@@ -61,7 +77,7 @@ function addInboxChild(
 
   return {
     ...node,
-    child: (itemId: string, context: RouterPaneSiblingContext) => {
+    child: (itemId: string, context: PaneSiblingContext) => {
       if (itemId === INBOX_PANE_ID) return inboxComponent(S, config)
       if (typeof inherited === 'function') return inherited(itemId, context)
       return inherited

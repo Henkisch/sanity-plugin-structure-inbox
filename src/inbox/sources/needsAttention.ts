@@ -6,8 +6,9 @@ import {defer, from, of} from 'rxjs'
 import {catchError, map} from 'rxjs/operators'
 // Type-only: erased at compile time — see `upcomingReleases.ts`'s own note
 // on why this stays a type-only import.
-import type {useActiveReleases as UseActiveReleasesType} from 'sanity'
-import {useClient, useTranslation} from 'sanity'
+import type {useActiveReleases as UseActiveReleasesType} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {useClient} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {API_VERSION, STRUCTURE_INBOX_NAMESPACE} from '../../constants'
 import {type InboxItem, type InboxSource, type InboxSourceResult} from '../types'

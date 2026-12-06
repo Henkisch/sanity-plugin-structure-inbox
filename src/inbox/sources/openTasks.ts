@@ -6,7 +6,8 @@ import {catchError, map, startWith} from 'rxjs/operators'
 // `useAddonDataset` and `useUserListWithPermissions` stay out of this named
 // import — see `optionalHook` below. `useCurrentUser` is public and stable,
 // so it's imported normally.
-import {type AddonDatasetContextValue, useCurrentUser, useTranslation} from 'sanity'
+import {type AddonDatasetContextValue, useCurrentUser} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {useAgentClient} from '../../ai/useAgentClient'
 import {STRUCTURE_INBOX_NAMESPACE} from '../../constants'

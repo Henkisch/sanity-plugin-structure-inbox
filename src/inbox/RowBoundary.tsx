@@ -1,6 +1,6 @@
 import {Box, Card, Text} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {STRUCTURE_INBOX_NAMESPACE} from '../constants'
 import {SectionErrorBoundary} from '../ui/SectionErrorBoundary'

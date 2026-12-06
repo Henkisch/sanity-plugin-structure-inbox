@@ -1,6 +1,7 @@
 import {isDocumentSchemaType} from '@sanity/types'
 import {createContext, useContext, useMemo} from 'react'
-import {useCurrentLocale, useSchema} from 'sanity'
+import {useSchema} from 'sanity'
+import {useCurrentLocale} from 'sanity/i18n'
 
 import {useSafely} from '../inbox/sources/capability'
 import {SIMPLE_FIELD_PATH} from '../inbox/sources/simpleFieldPath'
