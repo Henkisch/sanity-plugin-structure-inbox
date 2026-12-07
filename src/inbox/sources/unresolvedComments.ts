@@ -5,12 +5,27 @@ import {defer, from, of} from 'rxjs'
 import {catchError, map, startWith} from 'rxjs/operators'
 // `useAddonDataset` stays out of this named import — see `optionalHook` in
 // `capability.ts`.
-import {type AddonDatasetContextValue, useClient, useCurrentUser} from 'sanity'
+import {
+  type AddonDatasetContextValue,
+  SANITY_VERSION,
+  useClient,
+  useCurrentUser,
+  useWorkspace,
+} from 'sanity'
 
 import {API_VERSION} from '../../constants'
 import {type InboxItem, type InboxSource, type InboxSourceResult} from '../types'
 import {targetIdFromItemId, useAssignmentCapability} from './assignmentCapability'
 import {optionalHook} from './capability'
+import {
+  COMMENTS_API_QUERY,
+  commentsApiOf,
+  isOrganizationStoreMissing,
+  organizationIdOf,
+  resourcePrefixOf,
+  toCommentRow,
+  usesCommentsApi,
+} from './commentsApi'
 
 /** Stands in for `useAddonDataset` when Sanity does not export it — see `openTasks.ts`. */
 function useUnavailableAddonDataset(): AddonDatasetContextValue {
@@ -204,6 +219,22 @@ interface CommentsFetch {
   error?: Error
 }
 
+// Module scope, not inline: a `useItems` result that changes identity every
+// render takes the Structure tool down (see AGENTS.md).
+const LOADING: CommentsFetch = {rows: [], loading: true}
+const EMPTY: CommentsFetch = {rows: []}
+const UNAVAILABLE: CommentsFetch = {
+  rows: [],
+  error: new Error(
+    'Unresolved comments are unavailable: Sanity no longer exports useAddonDataset.',
+  ),
+}
+const COMMENTS_API_UNAVAILABLE: CommentsFetch = {
+  rows: [],
+  error: new Error('Unresolved comments are unavailable: this Studio client has no Comments API.'),
+}
+const NO_ORGANIZATION = of<string | null>(null)
+
 /**
  * `defined(target.path)` is the same predicate `isContentComment` applies
  * client-side, and the duplication is deliberate: the filter has to be *here*
@@ -250,6 +281,11 @@ const QUERY = `*[
  * reimplement, and there is nothing here for an AI read to add — a
  * comment already says what it means.
  *
+ * Studio v7 moved comments to the Comments API (`commentsApi.ts`), and only
+ * keeps the add-on dataset for a workspace with `comments: {legacy: true}`.
+ * This source reads whichever store the Studio itself writes to, so its rows
+ * always match the Studio's own comment panel.
+ *
  * @public
  */
 export function unresolvedComments(options: UnresolvedCommentsOptions = {}): InboxSource {
@@ -265,6 +301,22 @@ export function unresolvedComments(options: UnresolvedCommentsOptions = {}): Inb
     useItems(): InboxSourceResult {
       const {client, ready} = useAddonDataset()
       const currentUser = useCurrentUser()
+      const workspace = useWorkspace()
+      const commentsApi = usesCommentsApi(SANITY_VERSION, workspace)
+      // `apiVersion: 'vX'` is what the Studio's own comments client uses; the
+      // Comments API endpoints are not on a dated API version yet.
+      const commentsApiClient = useClient({apiVersion: 'vX'})
+      const organizationId$ = useMemo(
+        () =>
+          commentsApi
+            ? defer(() => from(commentsApiClient.projects.getById(workspace.projectId))).pipe(
+                map(organizationIdOf),
+                catchError(() => NO_ORGANIZATION),
+              )
+            : NO_ORGANIZATION,
+        [commentsApi, commentsApiClient, workspace.projectId],
+      )
+      const organizationId = useObservable(organizationId$, undefined)
       // Resolving a thread is a task like any other this pane surfaces —
       // delegable the same way a draft or a release is, via the same
       // shared record. Deliberately the *main* dataset client
@@ -282,32 +334,53 @@ export function unresolvedComments(options: UnresolvedCommentsOptions = {}): Inb
       } = useAssignmentCapability(mainClient, {targetId: targetIdFromItemId})
 
       const fetch$ = useMemo(() => {
-        if (useAddonDataset === useUnavailableAddonDataset) {
-          return of<CommentsFetch>({
-            rows: [],
-            error: new Error('Unresolved comments are unavailable: Sanity no longer exports useAddonDataset.'),
-          })
+        const rawLimit = commentsFetchLimit(limit, onlyMine)
+
+        if (commentsApi) {
+          // `undefined` while the organization id loads. `null` is a project
+          // with no organization, which has no Comments API to read from.
+          if (organizationId === undefined) return of(LOADING)
+          if (organizationId === null) return of(EMPTY)
+
+          const api = commentsApiOf(commentsApiClient, organizationId, workspace.dataset)
+          if (!api) return of(COMMENTS_API_UNAVAILABLE)
+
+          const resourcePrefix = resourcePrefixOf(api)
+          return defer(() =>
+            api.fetch<CommentRow[]>(COMMENTS_API_QUERY, {limit: rawLimit, resourcePrefix}),
+          ).pipe(
+            map((rows): CommentsFetch => ({
+              rows: rows.flatMap((row) => toCommentRow(row, resourcePrefix) ?? []),
+            })),
+            startWith(LOADING),
+            // An organization nobody has commented in yet has no comments
+            // store at all: nothing to show, same as an empty add-on dataset.
+            catchError((error: Error) =>
+              of<CommentsFetch>(isOrganizationStoreMissing(error) ? EMPTY : {rows: [], error}),
+            ),
+          )
         }
+
+        if (useAddonDataset === useUnavailableAddonDataset) return of(UNAVAILABLE)
 
         // No add-on dataset yet — a Free-tier project (Comments/Tasks never
         // available), or a paid one where nobody has left a comment or task
         // yet. Either way, nothing to show, not an error.
-        if (!ready || !client) return of<CommentsFetch>({rows: [], loading: !ready})
+        if (!ready || !client) return of(ready ? EMPTY : LOADING)
 
-        const rawLimit = commentsFetchLimit(limit, onlyMine)
         return defer(() => from(client.fetch<CommentRow[]>(QUERY, {limit: rawLimit}))).pipe(
           map((rows): CommentsFetch => ({rows})),
-          startWith<CommentsFetch>({rows: [], loading: true}),
+          startWith(LOADING),
           catchError((error: Error) => of<CommentsFetch>({rows: [], error})),
         )
-      }, [client, ready])
+      }, [client, ready, commentsApi, organizationId, commentsApiClient, workspace.dataset])
 
-      const {rows, loading, error} = useObservable(fetch$, {rows: [] as CommentRow[], loading: true})
+      const {rows, loading, error} = useObservable(fetch$, LOADING)
 
       const items = useMemo(() => {
         const currentUserId = currentUser?.id
-        return selectUnresolvedComments(rows, onlyMine, currentUserId, limit)
-          .map((row): InboxItem => {
+        return selectUnresolvedComments(rows, onlyMine, currentUserId, limit).map(
+          (row): InboxItem => {
             const assignedTo = byTarget.get(row._id)
             const assignee = assignedTo ? assigneesById.get(assignedTo) : undefined
 
@@ -334,7 +407,8 @@ export function unresolvedComments(options: UnresolvedCommentsOptions = {}): Inb
             }
             if (assignee) item.assignee = assignee
             return item
-          })
+          },
+        )
       }, [rows, currentUser?.id, byTarget, assigneesById])
 
       // `baseAssign` already has `users`/`toUser`/`unassign` from the shared
@@ -346,7 +420,9 @@ export function unresolvedComments(options: UnresolvedCommentsOptions = {}): Inb
       const assign = useMemo(() => {
         if (!baseAssign) return undefined
 
-        const grantedIds = new Set((assignable ?? []).filter((user) => user.granted).map((user) => user.id))
+        const grantedIds = new Set(
+          (assignable ?? []).filter((user) => user.granted).map((user) => user.id),
+        )
 
         return {
           ...baseAssign,

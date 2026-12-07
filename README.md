@@ -110,7 +110,8 @@ A few operational notes worth knowing before you configure sources:
 
 - **`openTasks`/`unresolvedComments`** read from the Studio's addon dataset (the one Sanity Tasks
   and Comments already use) — a Studio that's never used either shows an empty section, not an
-  error. Both rely on `@beta`/`@internal` Sanity APIs, reached defensively so a removal shows an
+  error. On Studio v7, `unresolvedComments` reads the Comments API instead, which is where v7
+  stores comments, unless the workspace sets `comments: {legacy: true}`. Both rely on `@beta`/`@internal` Sanity APIs, reached defensively so a removal shows an
   error card for that source instead of failing the whole Studio to boot.
 - **`assetIssues`'s "unused" check** is skipped (reports zero rows) once a project has more than
   200 total assets, to avoid a slow query.
