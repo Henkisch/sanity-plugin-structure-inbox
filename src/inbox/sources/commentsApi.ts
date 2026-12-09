@@ -70,6 +70,20 @@ export function organizationIdOf(project: unknown): string | null {
 }
 
 /**
+ * The error card shown when the project lookup that yields the organization id
+ * fails, for example because the user cannot read the project. Without it that
+ * failure would render as an empty list, which this pane reserves for "Sanity
+ * answered, and there is nothing to do".
+ */
+export function organizationLookupError(cause: unknown): Error {
+  const detail = cause instanceof Error ? cause.message : String(cause)
+  return new Error(
+    `Unresolved comments are unavailable: could not read this project's organization (${detail}).`,
+    {cause},
+  )
+}
+
+/**
  * The prefix every `target.document._ref` on this resource starts with
  * (`dataset:<projectId>.<dataset>:`), the same way the studio derives it: the
  * organization store returns comments from every resource the user can read,

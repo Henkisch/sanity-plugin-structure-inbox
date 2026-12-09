@@ -1,6 +1,7 @@
 import {describe, expect, it, vi} from 'vitest'
 
 import {
+  organizationLookupError,
   commentsApiOf,
   isOrganizationStoreMissing,
   organizationIdOf,
@@ -121,5 +122,19 @@ describe('isOrganizationStoreMissing', () => {
     expect(isOrganizationStoreMissing({statusCode: 500, message})).toBe(false)
     expect(isOrganizationStoreMissing(new Error('network'))).toBe(false)
     expect(isOrganizationStoreMissing(undefined)).toBe(false)
+  })
+})
+
+describe('organizationLookupError', () => {
+  it('turns a failed project lookup into an error card — an empty list would claim there is nothing to resolve', () => {
+    const cause = Object.assign(new Error('Forbidden'), {statusCode: 403})
+    const error = organizationLookupError(cause)
+    expect(error.message).toContain('could not read this project')
+    expect(error.message).toContain('Forbidden')
+    expect(error.cause).toBe(cause)
+  })
+
+  it('still reads when the rejection is not an Error', () => {
+    expect(organizationLookupError('timeout').message).toContain('(timeout)')
   })
 })
