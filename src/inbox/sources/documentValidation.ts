@@ -236,7 +236,7 @@ export function summarizeErrors(
 ): string | null {
   const errors = result.markers.filter((marker) => marker.level === 'error')
   if (errors.length === 0) return null
-  return errors.map((marker) => `${formatPath(marker.path) || '(document)'}: ${marker.message}`).join(' · ')
+  return errors.map((marker) => `${formatPath(marker.path) || '(document)'}: ${marker.message}`).join(', ')
 }
 
 /**

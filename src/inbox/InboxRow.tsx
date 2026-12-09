@@ -165,7 +165,7 @@ interface InboxRowProps {
   assigneeReadOnly?: boolean
   /**
    * A small tag identifying which source this row came from, e.g.
-   * "Unpublished drafts · Everyone". Only meaningful in the merged list — a
+   * "Unpublished drafts, Everyone". Only meaningful in the merged list — a
    * per-source card already says this via its own header, so it's omitted
    * there. Text only, deliberately — a leading source icon next to this same
    * label said nothing the words didn't already say, just louder.
@@ -903,9 +903,9 @@ export function InboxRow(props: InboxRowProps) {
       {(sourceLabel || item.subtitle || item.timestamp) && (
         <Text muted size={0} textOverflow="ellipsis">
           {sourceLabel}
-          {sourceLabel && (item.subtitle || item.timestamp) ? ' · ' : ''}
+          {sourceLabel && (item.subtitle || item.timestamp) ? ', ' : ''}
           {item.subtitle}
-          {item.subtitle && item.timestamp ? ' · ' : ''}
+          {item.subtitle && item.timestamp ? ', ' : ''}
           {item.timestamp && <RelativeTime timestamp={item.timestamp} />}
         </Text>
       )}

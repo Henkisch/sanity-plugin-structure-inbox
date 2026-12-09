@@ -115,7 +115,7 @@ export function todos(options: TodosOptions = {}): InboxSource {
             id: todo.id,
             title: todo.title,
             // No `subtitle` here even when a description is set — a todo's
-            // own row already carries "Todo · <relative time>" via
+            // own row already carries "Todo, <relative time>" via
             // `sourceLabel`/`timestamp`; the description is for the edit
             // dialog (`description` below), not a second line to skim in a
             // dense list where every other row's second line is metadata,

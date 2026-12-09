@@ -441,7 +441,7 @@ from that read, regardless of what an editor clicks.
 
 **Bulk actions never spend anything.** The selection bar's "Quick fix" only applies fixes the
 plugin can compute itself — filling a portrait's alt text from its own document, stripping a
-confirmed-dead URL — and skips the rest, saying so ("2 fixed · 1 needs review"). Selecting twenty
+confirmed-dead URL — and skips the rest, saying so ("2 fixed, 1 needs review"). Selecting twenty
 rows and clicking once cannot become twenty billable calls.
 
 **Agent Actions cannot see images.** Its `instructionParams` accept `constant`, `field`, `document`

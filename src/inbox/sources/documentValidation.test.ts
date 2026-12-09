@@ -121,7 +121,7 @@ describe('summarizeErrors', () => {
           {level: 'error', message: 'Required', path: ['hero', 'alt']},
         ],
       }),
-    ).toBe('title: Required · hero.alt: Required')
+    ).toBe('title: Required, hero.alt: Required')
   })
 })
 

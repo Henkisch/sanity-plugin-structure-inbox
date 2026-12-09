@@ -80,7 +80,7 @@ export interface InboxItem {
   overdue?: boolean
   /**
    * Overrides the source's own static title in the row's category segment
-   * ("Task · Everyone", "Broken reference · Everyone") — for a source whose
+   * ("Task, Everyone", "Broken reference, Everyone") — for a source whose
    * items aren't all the same kind of thing, e.g. `linkCheckerFindings`
    * produces both broken-link and broken-reference findings from one
    * source, and a single static `InboxSource.title` can't say the right
