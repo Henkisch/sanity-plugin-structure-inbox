@@ -5,6 +5,12 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.8.1](https://github.com/Henkisch/sanity-plugin-structure-inbox/compare/v2.8.0...v2.8.1) (2026-12-09)
+
+### Bug Fixes
+
+- accept sanity-plugin-link-checker 0.5 as a peer ([be1e7fa](https://github.com/Henkisch/sanity-plugin-structure-inbox/commit/be1e7fa8e0bc4c9ba09210129719b3ff5bb850f4))
+
 ## [2.8.0](https://github.com/Henkisch/sanity-plugin-structure-inbox/compare/v2.7.1...v2.8.0) (2026-12-09)
 
 ### Features
