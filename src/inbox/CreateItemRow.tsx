@@ -1,7 +1,7 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {Box, Button, Dialog, Flex, Stack, Text, TextArea, TextInput} from '@sanity/ui'
 import {type SubmitEventHandler, useCallback, useEffect, useId, useRef, useState} from 'react'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {STRUCTURE_INBOX_NAMESPACE} from '../constants'
 import {type CreateItemInput} from './types'

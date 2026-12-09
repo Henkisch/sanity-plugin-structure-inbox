@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {STRUCTURE_INBOX_NAMESPACE} from '../constants'
 import {toDisplayTitle} from '../i18n/contentText'

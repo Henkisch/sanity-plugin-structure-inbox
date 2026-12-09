@@ -1,8 +1,9 @@
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {Box, Button, Card, Flex, Text} from '@sanity/ui'
 import {useCallback, useEffect, useMemo, useRef} from 'react'
-import {useTranslation} from 'sanity'
-import {usePaneRouter, useStructureTool} from 'sanity/structure'
+import {useTranslation} from 'sanity/i18n'
+import {usePaneRouter} from 'sanity/structure'
+import {useStructureTool} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {styled} from 'styled-components'
 
 import {STRUCTURE_INBOX_NAMESPACE} from '../constants'

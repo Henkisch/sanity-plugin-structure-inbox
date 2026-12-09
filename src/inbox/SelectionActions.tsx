@@ -7,7 +7,7 @@ import {Box, Button, Flex, Text} from '@sanity/ui'
 import {Menu, MenuButton, MenuItem} from '@sanity/ui/menu'
 import {Tooltip} from '@sanity/ui/tooltip'
 import {type ComponentType} from 'react'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {STRUCTURE_INBOX_NAMESPACE} from '../constants'
 import {type InboxView} from './types'

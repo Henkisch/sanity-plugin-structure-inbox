@@ -1,10 +1,5 @@
-import {
-  createStructureBuilder,
-  type PaneNode,
-  type RouterPaneSiblingContext,
-  type StructureBuilder,
-  type StructureResolverContext,
-} from 'sanity/structure'
+import {createStructureBuilder} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
+import {type StructureBuilder, type StructureResolverContext} from 'sanity/structure'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {INBOX_PANE_ID} from '../constants'
@@ -12,7 +7,7 @@ import {resetWarnings} from '../warnOnce'
 import {isInboxAvailable, resetInboxAvailability} from './inboxAvailability'
 import {inboxListItem} from './inboxNode'
 import {resolveConfig} from './resolveConfig'
-import {wrapStructure} from './wrapStructure'
+import {type PaneNode, type PaneSiblingContext, wrapStructure} from './wrapStructure'
 
 /**
  * A real `StructureBuilder`, so these tests exercise the actual builders
@@ -20,15 +15,23 @@ import {wrapStructure} from './wrapStructure'
  *
  * `createStructureBuilder` wants a Studio `Source`, which is far too large to
  * construct here. Building and serializing the nodes below only reaches for
- * three pieces of it — the schema, i18n, and new-document options — so those
- * three stubs are the whole of the fixture.
+ * three pieces of it — the schema, i18n, and new-document options (plus, on
+ * v7, the workspace's ids and `document.singletons`) — so those stubs are the
+ * whole of the fixture.
  */
+// v6 reads `source`, v7 reads `workspace` - the same stub serves both majors.
+const studioStub = {
+  projectId: 'test',
+  dataset: 'test',
+  schema: {get: () => undefined, getTypeNames: () => []},
+  i18n: {t: (key: string) => key},
+  document: {resolveNewDocumentOptions: () => [], singletons: []},
+}
+
 const S: StructureBuilder = createStructureBuilder({
-  source: {
-    schema: {get: () => undefined, getTypeNames: () => []},
-    i18n: {t: (key: string) => key},
-    document: {resolveNewDocumentOptions: () => []},
-  },
+  source: studioStub,
+  workspace: studioStub,
+  perspectiveStack: [],
 } as never)
 
 const context = {} as StructureResolverContext
@@ -49,7 +52,7 @@ function resolveChild(root: unknown, itemId: string): unknown {
   const node = serialize(root)
   // A list's default child resolver looks the item up on its parent, so the
   // serialized node has to be passed back in the way real resolution does.
-  const options = {parent: node} as RouterPaneSiblingContext
+  const options = {parent: node} as PaneSiblingContext
   return typeof node.child === 'function' ? node.child(itemId, options) : node.child
 }
 

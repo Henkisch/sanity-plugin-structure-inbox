@@ -1,6 +1,6 @@
 import {Avatar, Box, Card, Flex, Stack, Text} from '@sanity/ui'
 import {useMemo} from 'react'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {STRUCTURE_INBOX_NAMESPACE} from '../constants'
 import {type SnoozeState} from '../store/snoozes'

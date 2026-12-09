@@ -20,7 +20,8 @@ import {
 import {Menu, MenuButton, MenuDivider, MenuItem} from '@sanity/ui/menu'
 import {Tooltip} from '@sanity/ui/tooltip'
 import {type ReactNode, useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {useClient, useCurrentLocale, useCurrentUser, useSchema, useTranslation} from 'sanity'
+import {useClient, useCurrentUser, useSchema} from 'sanity'
+import {useCurrentLocale, useTranslation} from 'sanity/i18n'
 import {keyframes, styled} from 'styled-components'
 
 import {promptJson} from '../ai/promptJson'

@@ -1,5 +1,5 @@
 import {Box, Button, Flex, Text} from '@sanity/ui'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {STRUCTURE_INBOX_NAMESPACE} from '../constants'
 import {allocate, MAX_LOADED_ROWS, PAGE_SIZE, SHOW_ALL_THRESHOLD} from './sources/pagedLimit'

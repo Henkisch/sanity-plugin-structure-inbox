@@ -41,6 +41,9 @@ row can be opened, handed to a colleague, snoozed or ticked off without leaving 
 npm install sanity-plugin-structure-inbox
 ```
 
+Works with Sanity Studio v6.28+ and v7. On older Studio v6 releases, use
+`npm install sanity-plugin-structure-inbox@~2.7`.
+
 ## Usage
 
 Add it to `plugins` in `sanity.config.ts`, **after** `structureTool()` — order matters, since the
@@ -110,7 +113,8 @@ A few operational notes worth knowing before you configure sources:
 
 - **`openTasks`/`unresolvedComments`** read from the Studio's addon dataset (the one Sanity Tasks
   and Comments already use) — a Studio that's never used either shows an empty section, not an
-  error. Both rely on `@beta`/`@internal` Sanity APIs, reached defensively so a removal shows an
+  error. On Studio v7, `unresolvedComments` reads the Comments API instead, which is where v7
+  stores comments, unless the workspace sets `comments: {legacy: true}`. Both rely on `@beta`/`@internal` Sanity APIs, reached defensively so a removal shows an
   error card for that source instead of failing the whole Studio to boot.
 - **`assetIssues`'s "unused" check** is skipped (reports zero rows) once a project has more than
   200 total assets, to avoid a slow query.

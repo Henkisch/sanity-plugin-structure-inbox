@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repo is `sanity-plugin-structure-inbox`, a Sanity Studio v6 plugin that
+This repo is `sanity-plugin-structure-inbox`, a Sanity Studio plugin (v6.28+ and v7, from one build) that
 fills the Structure tool's empty canvas with an inbox. `README.md` is the full
 user-facing reference (usage, sources, options, recipes) — read it for
 anything not covered below. This file is only the invariants that live
@@ -112,7 +112,24 @@ and the capability ships as a dead click: this happened four times
 The fingerprint entry is still by hand — if a capability appears but never
 updates, that is where to look.
 
-## The `sanity` peer floor is `^6.10.0`, and it is load-bearing
+## The `sanity` peer range is `^6.28.0 || ^7.0.0-0`, and its floor is load-bearing
+
+The floor is 6.28 because Sanity's v7 plugin migration guide names 6.28.0 as
+the first release that exports every moved name at its v7 path (`sanity/i18n`,
+and the private `_dangerously_use_private_internals_that_do_not_follow_semver`
+entry with its `/lazy` and `/structure` subpaths), and recommends exactly this
+range for plugins that support both majors. One build therefore serves both.
+Internals v7 moved are still reached through `optionalHook`
+(`src/inbox/sources/capability.ts`), which looks in `sanity` first and the
+private entry second. Code that imports from a private `/lazy` or `/structure`
+entry must itself be loaded lazily (see `src/structure/inboxNode.tsx`).
+
+Run typecheck, test, lint and build against **both** majors before release:
+the devDependency is 6.28, so for v7 install it temporarily with
+`npm i --no-save --legacy-peer-deps sanity@7 @sanity/types@7 @sanity/validation@7`
+and restore the lockfile afterwards.
+
+### Why there is a floor at all
 
 `@sanity/plugin-kit` requires `@sanity/ui` to be a **dependency**, not a peer
 (`verify-package` fails the build otherwise), so this plugin ships its own copy.
@@ -132,7 +149,8 @@ subpath exports, `@sanity/icons/Trash` rather than the package root).
 
 A package this plugin lists in `dependencies` that `sanity` also depends on
 must have a range satisfiable by **every** `sanity` version the peer range
-allows — `sanity` pins its Sanity-scoped dependencies to exact versions, so a
+allows (today `@sanity/types` and `@sanity/validation` are both
+`^6.28.0 || ^7.0.0-0`, matching the peer) — `sanity` pins its Sanity-scoped dependencies to exact versions, so a
 floor above the peer floor forces a second nested copy. Check the registry
 rather than assuming symmetry: `@sanity/validation` does not exist below
 6.12 (it was split out of `sanity` then), which is why its range is

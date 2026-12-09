@@ -20,6 +20,10 @@ const {usePaneRouterMock, useStructureToolMock, inboxPropsSpy} = vi.hoisted(() =
 vi.mock('sanity/structure', async (importOriginal) => ({
   ...(await importOriginal<typeof import('sanity/structure')>()),
   usePaneRouter: usePaneRouterMock,
+}))
+
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure')>()),
   useStructureTool: useStructureToolMock,
 }))
 
