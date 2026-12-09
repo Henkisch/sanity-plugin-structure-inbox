@@ -22,7 +22,7 @@ All notable changes to this project will be documented in this file. See
 ### Features
 
 - **inbox:** read unresolved comments from the Comments API on Studio v7 ([0a31de2](https://github.com/Henkisch/sanity-plugin-structure-inbox/commit/0a31de2a5ae1bbc82bf6718fce7fd397119391df))
-- support Sanity Studio v7 alongside v6.27+ ([9a2b968](https://github.com/Henkisch/sanity-plugin-structure-inbox/commit/9a2b968ee400426e10c70eb3fba1fa634610483e))
+- support Sanity Studio v7 alongside v6.28+ ([9a2b968](https://github.com/Henkisch/sanity-plugin-structure-inbox/commit/9a2b968ee400426e10c70eb3fba1fa634610483e))
 
 ### Bug Fixes
 
