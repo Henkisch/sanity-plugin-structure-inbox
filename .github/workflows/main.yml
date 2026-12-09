@@ -120,7 +120,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           cache: npm
-          node-version: lts/*
+          # Trusted publishing needs npm >= 11.5.1, which ships with Node 24.
+          node-version: 24
       - run: npm clean-install
       - run: npm audit signatures
         # Branches that will release new versions are defined in release.config.cjs
@@ -128,6 +129,8 @@ jobs:
         # Don't allow interrupting the release step if the job is cancelled, as it can lead to an inconsistent state
         # e.g. git tags were pushed but it exited before `npm publish`
         if: always()
+        # Publishes to npm via trusted publishing (OIDC), not an NPM_TOKEN. The
+        # trusted publisher on npmjs.com is bound to this repo and to this file
+        # name, so renaming main.yml breaks publishing.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
