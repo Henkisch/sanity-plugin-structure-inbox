@@ -5,6 +5,12 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.8.3](https://github.com/Henkisch/sanity-plugin-structure-inbox/compare/v2.8.2...v2.8.3) (2026-12-09)
+
+### Bug Fixes
+
+- **inbox:** separate row metadata with commas instead of middle dots ([e22d3dc](https://github.com/Henkisch/sanity-plugin-structure-inbox/commit/e22d3dcf7773775ab8b00425a88259f6ef825577))
+
 ## [2.8.2](https://github.com/Henkisch/sanity-plugin-structure-inbox/compare/v2.8.1...v2.8.2) (2026-12-09)
 
 ### Bug Fixes
