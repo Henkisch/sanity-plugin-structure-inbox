@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/sanity-plugin-structure-inbox.svg)](https://www.npmjs.com/package/sanity-plugin-structure-inbox)
 [![npm downloads](https://img.shields.io/npm/dm/sanity-plugin-structure-inbox.svg)](https://www.npmjs.com/package/sanity-plugin-structure-inbox)
 [![license](https://img.shields.io/npm/l/sanity-plugin-structure-inbox.svg)](./LICENSE)
-![Sanity Studio v6](https://img.shields.io/badge/Sanity%20Studio-v6-red)
+![Sanity Studio v6.28+ and v7](https://img.shields.io/badge/Sanity%20Studio-v6.28%2B%20%7C%20v7-red)
 
 Turns the empty Structure canvas into an inbox. Drafts left unpublished, releases coming up, tasks
 assigned to you, and whatever else you feed it, merged into one list sorted by what needs attention
@@ -12,7 +12,7 @@ row can be opened, handed to a colleague, snoozed or ticked off without leaving 
 
 ![The Inbox pane in a Sanity Studio: a sorted list of releases needing attention, drafts, a task, an unresolved comment and personal todos, with an Overview and Upcoming releases card beside it](./media/hero.png)
 
-> **Requires Sanity Studio v6.**
+> **Requires Sanity Studio v6.28+ or v7.**
 
 ## Contents
 
