@@ -1,5 +1,3 @@
-import {type Observable} from 'rxjs'
-
 import {type CommentRow} from './unresolvedComments'
 
 /**
@@ -16,7 +14,8 @@ import {type CommentRow} from './unresolvedComments'
 
 /** The part of `client.collaboration.comments` this source reads. */
 export interface CommentsApiLike {
-  fetch: <R>(query: string, params?: Record<string, unknown>) => Observable<R>
+  /** A promise on the plain client (`client.observable` has the Observable variant). */
+  fetch: <R>(query: string, params?: Record<string, unknown>) => Promise<R>
   getTargetDocumentRef: (documentId: string) => string
 }
 

@@ -1,4 +1,3 @@
-import {of} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 
 import {
@@ -40,7 +39,7 @@ describe('commentsApiOf', () => {
   }
 
   it('configures the client the way the Studio does', () => {
-    const comments = {fetch: () => of([]), getTargetDocumentRef: () => ''}
+    const comments = {fetch: async () => [], getTargetDocumentRef: () => ''}
     const {client, withConfig} = clientWith({comments})
 
     expect(commentsApiOf(client, 'org-1', 'production')).toBe(comments)
@@ -54,7 +53,7 @@ describe('commentsApiOf', () => {
     expect(commentsApiOf({}, 'org-1', 'production')).toBeNull()
     expect(commentsApiOf(clientWith(undefined).client, 'org-1', 'production')).toBeNull()
     expect(
-      commentsApiOf(clientWith({comments: {fetch: () => of([])}}).client, 'org-1', 'production'),
+      commentsApiOf(clientWith({comments: {fetch: async () => []}}).client, 'org-1', 'production'),
     ).toBeNull()
   })
 })

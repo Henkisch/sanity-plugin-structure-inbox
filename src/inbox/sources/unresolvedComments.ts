@@ -347,7 +347,7 @@ export function unresolvedComments(options: UnresolvedCommentsOptions = {}): Inb
 
           const resourcePrefix = resourcePrefixOf(api)
           return defer(() =>
-            api.fetch<CommentRow[]>(COMMENTS_API_QUERY, {limit: rawLimit, resourcePrefix}),
+            from(api.fetch<CommentRow[]>(COMMENTS_API_QUERY, {limit: rawLimit, resourcePrefix})),
           ).pipe(
             map((rows): CommentsFetch => ({
               rows: rows.flatMap((row) => toCommentRow(row, resourcePrefix) ?? []),
