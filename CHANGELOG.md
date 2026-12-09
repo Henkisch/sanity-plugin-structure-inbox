@@ -5,6 +5,17 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.8.0](https://github.com/Henkisch/sanity-plugin-structure-inbox/compare/v2.7.1...v2.8.0) (2026-12-09)
+
+### Features
+
+- **inbox:** read unresolved comments from the Comments API on Studio v7 ([0a31de2](https://github.com/Henkisch/sanity-plugin-structure-inbox/commit/0a31de2a5ae1bbc82bf6718fce7fd397119391df))
+- support Sanity Studio v7 alongside v6.27+ ([9a2b968](https://github.com/Henkisch/sanity-plugin-structure-inbox/commit/9a2b968ee400426e10c70eb3fba1fa634610483e))
+
+### Bug Fixes
+
+- **inbox:** type the Comments API fetch as a promise ([475042a](https://github.com/Henkisch/sanity-plugin-structure-inbox/commit/475042a5bdfd07e916a9a612ef1f602a73966594))
+
 ## [2.7.1](https://github.com/Henkisch/sanity-plugin-structure-inbox/compare/v2.7.0...v2.7.1) (2026-10-29)
 
 ### Bug Fixes
