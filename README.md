@@ -41,6 +41,9 @@ row can be opened, handed to a colleague, snoozed or ticked off without leaving 
 npm install sanity-plugin-structure-inbox
 ```
 
+Works with Sanity Studio v6.28+ and v7. On older Studio v6 releases, use
+`npm install sanity-plugin-structure-inbox@~2.7`.
+
 ## Usage
 
 Add it to `plugins` in `sanity.config.ts`, **after** `structureTool()` — order matters, since the
