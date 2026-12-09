@@ -22,6 +22,7 @@ import {
   commentsApiOf,
   isOrganizationStoreMissing,
   organizationIdOf,
+  organizationLookupError,
   resourcePrefixOf,
   toCommentRow,
   usesCommentsApi,
@@ -233,7 +234,7 @@ const COMMENTS_API_UNAVAILABLE: CommentsFetch = {
   rows: [],
   error: new Error('Unresolved comments are unavailable: this Studio client has no Comments API.'),
 }
-const NO_ORGANIZATION = of<string | null>(null)
+const NO_ORGANIZATION = of<string | null | Error>(null)
 
 /**
  * `defined(target.path)` is the same predicate `isContentComment` applies
@@ -310,8 +311,8 @@ export function unresolvedComments(options: UnresolvedCommentsOptions = {}): Inb
         () =>
           commentsApi
             ? defer(() => from(commentsApiClient.projects.getById(workspace.projectId))).pipe(
-                map(organizationIdOf),
-                catchError(() => NO_ORGANIZATION),
+                map((project): string | null | Error => organizationIdOf(project)),
+                catchError((error: unknown) => of(organizationLookupError(error))),
               )
             : NO_ORGANIZATION,
         [commentsApi, commentsApiClient, workspace.projectId],
@@ -338,9 +339,12 @@ export function unresolvedComments(options: UnresolvedCommentsOptions = {}): Inb
 
         if (commentsApi) {
           // `undefined` while the organization id loads. `null` is a project
-          // with no organization, which has no Comments API to read from.
+          // with no organization, which has no Comments API to read from. An
+          // `Error` is a failed lookup, shown as an error card, not as empty.
           if (organizationId === undefined) return of(LOADING)
           if (organizationId === null) return of(EMPTY)
+          if (organizationId instanceof Error)
+            return of<CommentsFetch>({rows: [], error: organizationId})
 
           const api = commentsApiOf(commentsApiClient, organizationId, workspace.dataset)
           if (!api) return of(COMMENTS_API_UNAVAILABLE)
