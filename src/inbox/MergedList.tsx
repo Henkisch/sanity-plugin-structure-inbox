@@ -581,7 +581,7 @@ export function MergedList(props: MergedListProps) {
       // already draws between the two.
       const parts = [t('fix.bulkDone', {count: fixed})]
       if (needsReviewCount > 0) parts.push(t('fix.bulkSkipped', {count: needsReviewCount}))
-      showUndoToast({title: parts.join(' · ')})
+      showUndoToast({title: parts.join(', ')})
     } finally {
       quickFixInFlightRef.current = false
       setBusy(false)
@@ -811,7 +811,7 @@ export function MergedList(props: MergedListProps) {
       // The avatar chip already shows a face, but not a name at this size —
       // naming the assignee here is the only place on the row that actually
       // spells it out.
-      if (item.assignee) return `${category} · ${item.assignee.label}`
+      if (item.assignee) return `${category}, ${item.assignee.label}`
       // An item nobody has picked up yet, from a source that actually offers
       // `assign`, already shows the faint placeholder avatar
       // (`InboxRow.tsx`) — "Unassigned" here names that placeholder instead
@@ -819,7 +819,7 @@ export function MergedList(props: MergedListProps) {
       // this particular item has anyone on it. A source with no `assign` at
       // all (a release, a todo) was never individually assignable, so its
       // audience is still the only true thing to say about it.
-      if (report.assign) return `${category} · ${t('assignee.unassigned')}`
+      if (report.assign) return `${category}, ${t('assignee.unassigned')}`
       // A `visibility: 'private'` source's own "Only you" section header
       // (`MergedList.tsx`'s `GroupHeader`) already says this once — repeating
       // it here as "Assigned to you" restated the wrong claim besides (a
@@ -828,7 +828,7 @@ export function MergedList(props: MergedListProps) {
       if (report.source.visibility === 'private') return category
       const audience =
         report.source.audience === 'mine' ? t('audience.mine') : t('audience.everyone')
-      return `${category} · ${audience}`
+      return `${category}, ${audience}`
     },
     [t],
   )
@@ -945,7 +945,7 @@ export function MergedList(props: MergedListProps) {
           : t('cleared.confirmed')
         : undefined
     const baseLabel = describeSource(report, row.item)
-    const sourceLabel = [baseLabel, clearedLabel].filter(Boolean).join(' · ') || undefined
+    const sourceLabel = [baseLabel, clearedLabel].filter(Boolean).join(', ') || undefined
     // A cache hit seeds the row's own state directly (see `InboxRow`'s
     // `initialAssessment`), so it renders instantly with no click at all —
     // and a wrapped `onAssess`, not the source's own, so a live result gets

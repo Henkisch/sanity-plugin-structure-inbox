@@ -391,7 +391,7 @@ export function unresolvedComments(options: UnresolvedCommentsOptions = {}): Inb
             const item: InboxItem = {
               id: row._id,
               title: firstLineOfMessage(row.message),
-              subtitle: `${row.target.documentType} · ${row.target.path?.field ?? 'document'}`,
+              subtitle: `${row.target.documentType}, ${row.target.path?.field ?? 'document'}`,
               timestamp: row._createdAt,
               tone: 'default',
               // `inspect`/`comment` match the deep link Sanity's own comment

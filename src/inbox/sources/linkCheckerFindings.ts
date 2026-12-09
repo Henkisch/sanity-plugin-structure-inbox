@@ -41,7 +41,7 @@ export interface LinkCheckerFindingsOptions {
   /** Cap on rows shown, after filtering. Defaults to 50 — a report can carry far more findings than a pane should ever list at once. */
   limit?: number
   /**
-   * Row category label (the "Link checker · Everyone" segment) — shared by
+   * Row category label (the "Link checker, Everyone" segment) — shared by
    * every finding this source produces regardless of `kind`, so it can't say
    * "Broken link"/"Broken reference" itself (that distinction already lives
    * in each item's own `title`/`subtitle` — see `toItem`). Defaults to
@@ -265,7 +265,7 @@ function toItem(
   return {
     ...base,
     title: finding.href,
-    subtitle: `${typeTitle} · ${where}`,
+    subtitle: `${typeTitle}, ${where}`,
     category: 'Broken link',
     // 'broken' is a confirmed dead link; 'unverifiable' (only ever present
     // here when `includeUnverifiable` is on) is a maybe — coloured less

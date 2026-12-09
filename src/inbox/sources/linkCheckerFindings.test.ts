@@ -124,7 +124,7 @@ describe('toItems', () => {
       expect.objectContaining({
         id: getFindingKey(finding),
         title: 'https://example.com/dead',
-        subtitle: 'Post · body[0].markDefs[0].link',
+        subtitle: 'Post, body[0].markDefs[0].link',
         tone: 'critical',
       }),
     ])
@@ -260,7 +260,7 @@ describe('grouping the several findings one dead link produces', () => {
     )
 
     expect(items).toHaveLength(1)
-    expect(items[0].subtitle).toBe('Post · 2 places')
+    expect(items[0].subtitle).toBe('Post, 2 places')
   })
 
   it('names the exact field when there is only one of them', () => {
@@ -271,7 +271,7 @@ describe('grouping the several findings one dead link produces', () => {
       50,
     )
 
-    expect(items[0].subtitle).toBe('Post · richText[2].markDefs[0].customLink.href')
+    expect(items[0].subtitle).toBe('Post, richText[2].markDefs[0].customLink.href')
   })
 
   it('keeps the same dead URL in two different documents as two rows', () => {
