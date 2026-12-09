@@ -5,6 +5,12 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.8.2](https://github.com/Henkisch/sanity-plugin-structure-inbox/compare/v2.8.1...v2.8.2) (2026-12-09)
+
+### Bug Fixes
+
+- **inbox:** show an error card when the organization lookup fails ([597ced4](https://github.com/Henkisch/sanity-plugin-structure-inbox/commit/597ced45f775228ce575afe7073f93e1c74c95b3))
+
 ## [2.8.1](https://github.com/Henkisch/sanity-plugin-structure-inbox/compare/v2.8.0...v2.8.1) (2026-12-09)
 
 ### Bug Fixes
