@@ -126,7 +126,7 @@ entry must itself be loaded lazily (see `src/structure/inboxNode.tsx`).
 
 Run typecheck, test, lint and build against **both** majors before release:
 the devDependency is 6.28, so for v7 install it temporarily with
-`npm i --no-save --legacy-peer-deps sanity@7 @sanity/types@7 @sanity/validation@7`
+`npm i --no-save sanity@7 @sanity/types@7 @sanity/validation@7`
 and restore the lockfile afterwards.
 
 ### Why there is a floor at all
