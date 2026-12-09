@@ -12,8 +12,8 @@ import {type CommentRow} from './unresolvedComments'
 
 describe('usesCommentsApi', () => {
   it('is off on Studio v6, which only has the add-on dataset', () => {
-    expect(usesCommentsApi('6.27.0', {})).toBe(false)
-    expect(usesCommentsApi('6.27.0', {comments: {legacy: false}})).toBe(false)
+    expect(usesCommentsApi('6.28.0', {})).toBe(false)
+    expect(usesCommentsApi('6.28.0', {comments: {legacy: false}})).toBe(false)
   })
 
   it('is on by default on Studio v7', () => {

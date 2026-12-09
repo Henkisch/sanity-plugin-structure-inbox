@@ -4,12 +4,12 @@ import {type CommentRow} from './unresolvedComments'
  * Studio v7 stores comments in the Comments API, an organization-scoped store
  * reached through `client.collaboration.comments`, rather than in the
  * per-project add-on dataset. A workspace can opt back into the add-on dataset
- * with `comments: {legacy: true}`. Studio v6 (6.27+, this plugin's floor) only
+ * with `comments: {legacy: true}`. Studio v6 (6.28+, this plugin's floor) only
  * has the add-on dataset.
  *
  * Everything here is reached structurally rather than through named imports or
- * `@sanity/client`'s own types: the studio's client on a 6.27 studio has no
- * `collaboration` at all, and the plugin is built against 6.27.
+ * `@sanity/client`'s own types: the studio's client on a v6 studio has no
+ * `collaboration` at all, and the plugin is built against 6.28.
  */
 
 /** The part of `client.collaboration.comments` this source reads. */
