@@ -89,7 +89,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sanity": "^6.28.0",
-    "sanity-plugin-link-checker": "^0.4.2",
+    "sanity-plugin-link-checker": "^0.5.0",
     "semantic-release": "^25.0.9",
     "styled-components": "^6.7.0",
     "typescript": "^6.0.3",
@@ -98,7 +98,7 @@
   "peerDependencies": {
     "react": "^19.2.2",
     "sanity": "^6.28.0 || ^7.0.0-0",
-    "sanity-plugin-link-checker": "^0.4.2 || ^1.0.0",
+    "sanity-plugin-link-checker": "^0.4.2 || ^0.5.0 || ^1.0.0",
     "styled-components": "^6.7.0"
   },
   "peerDependenciesMeta": {
